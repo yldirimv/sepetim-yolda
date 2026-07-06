@@ -1,0 +1,294 @@
+﻿@model List<marketmvc.Models.Markets>
+@inject Microsoft.AspNetCore.Http.IHttpContextAccessor HttpContextAccessor
+@{
+    Layout = null;
+    var employeeName = HttpContextAccessor.HttpContext.Session.GetString("EmployeeName");
+    var employeeRole = HttpContextAccessor.HttpContext.Session.GetString("EmployeeRole");
+    var customerName = HttpContextAccessor.HttpContext.Session.GetString("CustomerName");
+}
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sepetim Yolda - Marketler</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@@tabler/icons-webfont@@latest/dist/tabler-icons.min.css" />
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: sans-serif;
+            background: #FFF8F0;
+        }
+
+        .navbar {
+            background: #E63946;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 2rem;
+            height: 56px;
+        }
+
+        .navbar-brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #fff;
+            font-size: 17px;
+            font-weight: 500;
+        }
+
+            .navbar-brand i {
+                font-size: 22px;
+            }
+
+        .nav-links {
+            display: flex;
+            gap: 4px;
+        }
+
+        .nav-btn {
+            background: transparent;
+            border: none;
+            color: rgba(255,255,255,0.8);
+            font-size: 14px;
+            font-weight: 500;
+            padding: 8px 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.2s;
+            text-decoration: none;
+        }
+
+            .nav-btn:hover {
+                background: rgba(255,255,255,0.15);
+                color: #fff;
+            }
+
+            .nav-btn.active {
+                background: rgba(255,255,255,0.2);
+                color: #fff;
+            }
+
+            .nav-btn i {
+                font-size: 16px;
+            }
+
+        .navbar-right {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .user-badge {
+            background: rgba(255,255,255,0.2);
+            color: #fff;
+            border-radius: 20px;
+            padding: 4px 12px;
+            font-size: 12px;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .logout-btn {
+            background: rgba(255,255,255,0.15);
+            border: 1px solid rgba(255,255,255,0.3);
+            color: #fff;
+            border-radius: 8px;
+            padding: 6px 14px;
+            font-size: 13px;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        .content {
+            padding: 2rem;
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .section-title {
+            font-size: 22px;
+            font-weight: 500;
+            color: #C62D3A;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+            .section-title i {
+                font-size: 24px;
+                color: #E63946;
+            }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 16px;
+        }
+
+        .market-card {
+            background: #fff;
+            border: 0.5px solid #F5C4B3;
+            border-radius: 12px;
+            padding: 1.25rem;
+        }
+
+        .market-card-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+
+        .market-icon {
+            width: 44px;
+            height: 44px;
+            background: #FFF0F0;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+            .market-icon i {
+                font-size: 22px;
+                color: #E63946;
+            }
+
+        .market-name {
+            font-size: 15px;
+            font-weight: 500;
+            color: #C62D3A;
+        }
+
+        .market-info {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .market-info-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 13px;
+            color: #C62D3A;
+        }
+
+            .market-info-row i {
+                font-size: 15px;
+                color: #F4A261;
+            }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="navbar-brand">
+            <i class="ti ti-shopping-cart"></i>
+            Sepetim Yolda
+        </div>
+
+        @if (employeeRole != null)
+        {
+            <div class="nav-links">
+                <a class="nav-btn" asp-controller="Home" asp-action="Index">
+                    <i class="ti ti-home"></i> Ana sayfa
+                </a>
+                <a class="nav-btn" asp-controller="Announcement" asp-action="Index">
+                    <i class="ti ti-bell"></i> Duyurular
+                </a>
+                <a class="nav-btn" asp-controller="Product" asp-action="Index">
+                    <i class="ti ti-package"></i> Ürünler
+                </a>
+                <a class="nav-btn active" asp-controller="Market" asp-action="Index">
+                    <i class="ti ti-building-store"></i> Marketler
+                </a>
+                <a class="nav-btn" asp-controller="Employee" asp-action="Index">
+                    <i class="ti ti-users"></i> Çalışanlar
+                </a>
+            </div>
+            <div class="navbar-right">
+                <div class="user-badge">
+                    <i class="ti ti-shield"></i> @employeeName
+                </div>
+                <a class="logout-btn" asp-controller="Employee" asp-action="Logout">Çıkış yap</a>
+            </div>
+        }
+        else
+        {
+            <div class="nav-links">
+                <a class="nav-btn" asp-controller="Home" asp-action="Index">
+                    <i class="ti ti-home"></i> Ana sayfa
+                </a>
+                <a class="nav-btn active" asp-controller="Market" asp-action="Index">
+                    <i class="ti ti-building-store"></i> Marketler
+                </a>
+                <a class="nav-btn" asp-controller="Announcement" asp-action="Index">
+                    <i class="ti ti-bell"></i> Duyurular
+                </a>
+                <a class="nav-btn" asp-controller="Product" asp-action="Index">
+                    <i class="ti ti-shopping-cart"></i> Sipariş ver
+                </a>
+                <a class="nav-btn" asp-controller="Order" asp-action="Cart">
+                    <i class="ti ti-basket"></i> Sepeti gör
+                </a>
+            </div>
+            <div class="navbar-right">
+                <div class="user-badge">
+                    <i class="ti ti-user"></i> @customerName
+                </div>
+                <a class="logout-btn" asp-controller="Customer" asp-action="Logout">Çıkış yap</a>
+            </div>
+        }
+    </nav>
+
+    <div class="content">
+        <div class="section-header">
+            <div class="section-title">
+                <i class="ti ti-building-store"></i> Marketler
+            </div>
+        </div>
+
+        <div class="cards-grid">
+            @foreach (var market in Model)
+            {
+                <div class="market-card">
+                    <div class="market-card-header">
+                        <div class="market-icon">
+                            <i class="ti ti-building-store"></i>
+                        </div>
+                        <div class="market-name">@market.MarketName</div>
+                    </div>
+                    <div class="market-info">
+                        <div class="market-info-row">
+                            <i class="ti ti-map-pin"></i>
+                            @market.MarketAddress
+                        </div>
+                        <div class="market-info-row">
+                            <i class="ti ti-phone"></i>
+                            @market.MarketPhone
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+
+</body>
+</html>

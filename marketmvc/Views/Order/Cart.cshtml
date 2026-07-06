@@ -1,0 +1,582 @@
+﻿@model List<marketmvc.Models.Products>
+@inject Microsoft.AspNetCore.Http.IHttpContextAccessor HttpContextAccessor
+@{
+    Layout = null;
+    var customerName = HttpContextAccessor.HttpContext.Session.GetString("CustomerName");
+    var cartItems = ViewBag.CartItems as List<int> ?? new List<int>();
+    var totalPrice = Model != null ? Model.Sum(x => x.Price * cartItems.Count(c => c == x.ProductId)) : 0;
+}
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sepetim Yolda - Sepet</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@@tabler/icons-webfont@@latest/dist/tabler-icons.min.css" />
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: sans-serif;
+            background: #FFF8F0;
+        }
+
+        .navbar {
+            background: #E63946;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 2rem;
+            height: 56px;
+        }
+
+        .navbar-brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #fff;
+            font-size: 17px;
+            font-weight: 500;
+        }
+
+            .navbar-brand i {
+                font-size: 22px;
+            }
+
+        .nav-links {
+            display: flex;
+            gap: 4px;
+        }
+
+        .nav-btn {
+            background: transparent;
+            border: none;
+            color: rgba(255,255,255,0.8);
+            font-size: 14px;
+            font-weight: 500;
+            padding: 8px 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.2s;
+            text-decoration: none;
+        }
+
+            .nav-btn:hover {
+                background: rgba(255,255,255,0.15);
+                color: #fff;
+            }
+
+            .nav-btn.active {
+                background: rgba(255,255,255,0.2);
+                color: #fff;
+            }
+
+            .nav-btn i {
+                font-size: 16px;
+            }
+
+        .navbar-right {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .user-badge {
+            background: rgba(255,255,255,0.2);
+            color: #fff;
+            border-radius: 20px;
+            padding: 4px 12px;
+            font-size: 12px;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .logout-btn {
+            background: rgba(255,255,255,0.15);
+            border: 1px solid rgba(255,255,255,0.3);
+            color: #fff;
+            border-radius: 8px;
+            padding: 6px 14px;
+            font-size: 13px;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        .content {
+            padding: 2rem;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-size: 22px;
+            font-weight: 500;
+            color: #C62D3A;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 1.5rem;
+        }
+
+            .section-title i {
+                font-size: 24px;
+                color: #E63946;
+            }
+
+        .empty-cart {
+            background: #fff;
+            border: 0.5px solid #F5C4B3;
+            border-radius: 12px;
+            padding: 3rem;
+            text-align: center;
+            color: #F4A261;
+            font-size: 15px;
+        }
+
+            .empty-cart i {
+                font-size: 48px;
+                color: #F5C4B3;
+                display: block;
+                margin-bottom: 1rem;
+            }
+
+        .table-wrap {
+            background: #fff;
+            border: 0.5px solid #F5C4B3;
+            border-radius: 12px;
+            overflow: hidden;
+            margin-bottom: 1.5rem;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14px;
+            table-layout: fixed;
+        }
+
+        th {
+            background: #FFF0EE;
+            color: #E63946;
+            font-weight: 500;
+            padding: 12px 16px;
+            text-align: left;
+            font-size: 13px;
+        }
+
+        td {
+            padding: 12px 16px;
+            color: #C62D3A;
+            border-top: 0.5px solid #FFF0EE;
+            vertical-align: middle;
+        }
+
+        tr:hover td {
+            background: #FFFAF9;
+        }
+
+        .count-ctrl {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .count-btn {
+            background: #FFF0F0;
+            color: #E63946;
+            border: 0.5px solid #F5C4B3;
+            border-radius: 6px;
+            padding: 4px 10px;
+            font-size: 13px;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+            .count-btn:hover {
+                background: #FFE0E0;
+            }
+
+        .count-val {
+            font-weight: 500;
+            color: #C62D3A;
+            min-width: 20px;
+            text-align: center;
+        }
+
+        .del-btn {
+            background: #FFF0F0;
+            color: #E63946;
+            border: 0.5px solid #F5C4B3;
+            border-radius: 6px;
+            padding: 5px 12px;
+            font-size: 12px;
+            cursor: pointer;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+            .del-btn i {
+                font-size: 13px;
+            }
+
+        .summary-card {
+            background: #fff;
+            border: 0.5px solid #F5C4B3;
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .total-row {
+            display: flex;
+            justify-content: space-between;
+            font-size: 16px;
+            font-weight: 500;
+        }
+
+        .total-label {
+            color: #E63946;
+        }
+
+        .total-value {
+            color: #E63946;
+            font-size: 18px;
+        }
+
+        .form-card {
+            background: #fff;
+            border: 0.5px solid #F5C4B3;
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .form-card-title {
+            font-size: 15px;
+            font-weight: 500;
+            color: #C62D3A;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+            .form-card-title i {
+                font-size: 18px;
+                color: #E63946;
+            }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .form-label {
+            font-size: 13px;
+            color: #E63946;
+            margin-bottom: 6px;
+            display: block;
+            font-weight: 500;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 10px 14px;
+            border: 0.5px solid #F5C4B3;
+            border-radius: 8px;
+            font-size: 14px;
+            color: #C62D3A;
+            background: #FFF8F0;
+            outline: none;
+        }
+
+            .form-input:focus {
+                border-color: #E63946;
+                box-shadow: 0 0 0 3px rgba(230,57,70,0.1);
+            }
+
+        .radio-group {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 1rem;
+        }
+
+        .radio-label {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 13px;
+            color: #C62D3A;
+            cursor: pointer;
+        }
+
+            .radio-label input {
+                accent-color: #E63946;
+            }
+
+        .complete-btn {
+            width: 100%;
+            padding: 14px;
+            background: #E63946;
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 500;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+            .complete-btn:hover {
+                background: #c62d3a;
+            }
+
+            .complete-btn i {
+                font-size: 18px;
+            }
+
+        .popup-overlay {
+            display: none;
+            min-height: 100vh;
+            background: rgba(0,0,0,0.45);
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            align-items: center;
+            justify-content: center;
+            z-index: 999;
+        }
+
+            .popup-overlay.show {
+                display: flex;
+            }
+
+        .popup {
+            background: #fff;
+            border-radius: 16px;
+            padding: 2rem;
+            max-width: 380px;
+            width: 90%;
+            text-align: center;
+            border: 0.5px solid #F5C4B3;
+        }
+
+        .popup-icon {
+            width: 64px;
+            height: 64px;
+            background: #FFF0F0;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+        }
+
+            .popup-icon i {
+                font-size: 32px;
+                color: #E63946;
+            }
+
+        .popup-title {
+            font-size: 18px;
+            font-weight: 500;
+            color: #C62D3A;
+            margin-bottom: 8px;
+        }
+
+        .popup-price {
+            font-size: 24px;
+            font-weight: 500;
+            color: #E63946;
+            margin-bottom: 8px;
+        }
+
+        .popup-text {
+            font-size: 13px;
+            color: #F4A261;
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+        }
+
+        .popup-btn {
+            background: #E63946;
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            padding: 10px 24px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="navbar-brand">
+            <i class="ti ti-shopping-cart"></i>
+            Sepetim Yolda
+        </div>
+        <div class="nav-links">
+            <a class="nav-btn" asp-controller="Product" asp-action="Index">
+                <i class="ti ti-shopping-cart"></i> Sipariş ver
+            </a>
+            <a class="nav-btn" asp-controller="Announcement" asp-action="Index">
+                <i class="ti ti-bell"></i> Duyurular
+            </a>
+            <a class="nav-btn" asp-controller="Market" asp-action="Index">
+                <i class="ti ti-building-store"></i> Marketler
+            </a>
+            <a class="nav-btn active" asp-controller="Order" asp-action="Cart">
+                <i class="ti ti-basket"></i> Sepeti gör
+            </a>
+        </div>
+        <div class="navbar-right">
+            <div class="user-badge">
+                <i class="ti ti-user"></i> @customerName
+            </div>
+            <a class="logout-btn" asp-controller="Customer" asp-action="Logout">Çıkış yap</a>
+        </div>
+    </nav>
+
+    <div class="content">
+        <div class="section-title">
+            <i class="ti ti-basket"></i> Sepetim
+        </div>
+
+        @if (Model == null || !Model.Any())
+        {
+            <div class="empty-cart">
+                <i class="ti ti-basket-off"></i>
+                Sepetiniz boş. Ürün eklemek için sipariş ver sayfasına gidin.
+            </div>
+        }
+        else
+        {
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Ürün adı</th>
+                            <th style="width:110px">Birim fiyat</th>
+                            <th style="width:130px">Adet</th>
+                            <th style="width:110px">Toplam</th>
+                            <th style="width:90px">İşlem</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var urun in Model)
+                        {
+                            var count = cartItems.Count(x => x == urun.ProductId);
+                            <tr>
+                                <td>@urun.ProductName</td>
+                                <td>@urun.Price.ToString("F2") ₺</td>
+                                <td>
+                                    <div class="count-ctrl">
+                                        <a class="count-btn" asp-controller="Order" asp-action="RemoveFromCart" asp-route-productId="@urun.ProductId">-</a>
+                                        <span class="count-val">@count</span>
+                                        <a class="count-btn" asp-controller="Order" asp-action="AddOneMore" asp-route-productId="@urun.ProductId">+</a>
+                                    </div>
+                                </td>
+                                <td>@((urun.Price * count).ToString("F2")) ₺</td>
+                                <td>
+                                    <a class="del-btn" asp-controller="Order" asp-action="RemoveAllFromCart" asp-route-productId="@urun.ProductId">
+                                        <i class="ti ti-trash"></i> Çıkar
+                                    </a>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="summary-card">
+                <div class="total-row">
+                    <span class="total-label">Toplam tutar</span>
+                    <span class="total-value">@totalPrice.ToString("F2") ₺</span>
+                </div>
+            </div>
+
+            <div class="form-card">
+                <div class="form-card-title">
+                    <i class="ti ti-map-pin"></i> Teslimat bilgileri
+                </div>
+                <form asp-controller="Order" asp-action="CompleteOrder" method="post">
+                    <div class="form-group">
+                        <label class="form-label">Teslimat tarihi</label>
+                        <input class="form-input" type="datetime-local" name="orderDate" required />
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Teslimat adresi</label>
+                        <div class="radio-group">
+                            <label class="radio-label">
+                                <input type="radio" name="addressType" value="own" onchange="toggleAddress(this)" checked />
+                                Kendi adresimi kullan
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="addressType" value="other" onchange="toggleAddress(this)" />
+                                Başka adrese gönder
+                            </label>
+                        </div>
+                        <input type="hidden" name="orderAddress" id="addressInput" value="@HttpContextAccessor.HttpContext.Session.GetString("CustomerAddress")" />
+                        <input class="form-input" type="text" id="customAddress" placeholder="Adresinizi girin" style="display:none;" />
+                    </div>
+                    <button type="submit" class="complete-btn">
+                        <i class="ti ti-check"></i> Siparişi tamamla
+                    </button>
+                </form>
+            </div>
+        }
+    </div>
+
+    @if (TempData["OrderSuccess"] != null)
+    {
+        <div class="popup-overlay show" id="popup">
+            <div class="popup">
+                <div class="popup-icon">
+                    <i class="ti ti-check"></i>
+                </div>
+                <div class="popup-title">Siparişiniz alındı!</div>
+                <div class="popup-price">@TempData["TotalPrice"] ₺</div>
+                <div class="popup-text">
+                    Siparişiniz hazırlanıyor.<br />
+                    Tahmini teslimat: @TempData["OrderDate"]
+                </div>
+                <button class="popup-btn" onclick="document.getElementById('popup').classList.remove('show')">Tamam</button>
+            </div>
+        </div>
+    }
+
+    <script>
+        function toggleAddress(radio) {
+            var addressInput = document.getElementById('addressInput');
+            var customAddress = document.getElementById('customAddress');
+            var customerAddress = '@HttpContextAccessor.HttpContext.Session.GetString("CustomerAddress")';
+            if (radio.value === 'other') {
+                customAddress.style.display = 'block';
+                customAddress.oninput = function() {
+                    addressInput.value = this.value;
+                };
+            } else {
+                customAddress.style.display = 'none';
+                addressInput.value = customerAddress;
+            }
+        }
+    </script>
+
+</body>
+</html>

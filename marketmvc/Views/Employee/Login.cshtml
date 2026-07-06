@@ -1,0 +1,301 @@
+﻿@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sepetim Yolda - Giriş</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@@tabler/icons-webfont@latest/dist/tabler-icons.min.css" />
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: sans-serif;
+        }
+
+        .page {
+            min-height: 100vh;
+            background: #FFF8F0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+        }
+
+        .logo-icon {
+            width: 56px;
+            height: 56px;
+            background: #E63946;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 12px;
+        }
+
+        .logo-text {
+            font-size: 22px;
+            font-weight: 500;
+            color: #C62D3A;
+        }
+
+        .logo-sub {
+            font-size: 13px;
+            color: #F4A261;
+            margin-top: 4px;
+        }
+
+        .tabs {
+            display: flex;
+            background: #fff;
+            border: 1.5px solid #F5C4B3;
+            border-radius: 12px;
+            padding: 4px;
+            margin-bottom: 1.5rem;
+            gap: 4px;
+            width: 100%;
+            max-width: 400px;
+        }
+
+        .tab {
+            flex: 1;
+            padding: 10px;
+            text-align: center;
+            font-size: 14px;
+            font-weight: 500;
+            border-radius: 10px;
+            cursor: pointer;
+            border: 1.5px solid transparent;
+            background: transparent;
+            color: #E63946;
+            transition: all 0.2s;
+        }
+
+            .tab:not(.active) {
+                border-color: #F5C4B3;
+                background: #FFF8F0;
+            }
+
+            .tab.active {
+                background: #E63946;
+                color: #fff;
+                border-color: #E63946;
+            }
+
+        .card {
+            background: #fff;
+            border: 0.5px solid #F5C4B3;
+            border-radius: 12px;
+            padding: 1.75rem;
+            width: 100%;
+            max-width: 400px;
+        }
+
+        .form-label {
+            font-size: 13px;
+            color: #E63946;
+            margin-bottom: 6px;
+            display: block;
+            font-weight: 500;
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 10px 14px;
+            border: 0.5px solid #F5C4B3;
+            border-radius: 8px;
+            font-size: 14px;
+            color: #C62D3A;
+            background: #FFF8F0;
+            outline: none;
+        }
+
+            .form-input::placeholder {
+                color: #F4A261;
+                opacity: 0.7;
+            }
+
+            .form-input:focus {
+                border-color: #E63946;
+                box-shadow: 0 0 0 3px rgba(230,57,70,0.1);
+            }
+
+        .btn-primary {
+            width: 100%;
+            padding: 12px;
+            background: #E63946;
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: 500;
+            cursor: pointer;
+            margin-top: 0.5rem;
+        }
+
+            .btn-primary:hover {
+                background: #c62d3a;
+            }
+
+        .btn-orange {
+            background: #F4A261;
+        }
+
+            .btn-orange:hover {
+                background: #d4834a;
+            }
+
+        .divider {
+            text-align: center;
+            font-size: 12px;
+            color: #F4A261;
+            margin: 1rem 0;
+        }
+
+        .register-link {
+            text-align: center;
+            font-size: 13px;
+            color: #F4A261;
+            margin-top: 1rem;
+        }
+
+            .register-link a {
+                color: #E63946;
+                font-weight: 500;
+                text-decoration: none;
+            }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: #FFF0F0;
+            color: #E63946;
+            border-radius: 20px;
+            padding: 4px 12px;
+            font-size: 12px;
+            font-weight: 500;
+            margin-bottom: 1.25rem;
+            border: 0.5px solid #F5C4B3;
+        }
+
+        .badge-orange {
+            background: #FFF5EE;
+            color: #F4A261;
+            border-color: #FAC775;
+        }
+
+        .panel {
+            display: none;
+        }
+
+            .panel.active {
+                display: block;
+            }
+
+        .error-msg {
+            color: #E63946;
+            font-size: 13px;
+            margin-top: 8px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="page">
+        <div style="text-align:center; margin-bottom:2rem;">
+            <div class="logo-icon">
+                <i class="ti ti-shopping-cart" style="font-size:28px; color:#fff;"></i>
+            </div>
+            <div class="logo-text">Sepetim Yolda</div>
+            <div class="logo-sub">Hızlı, taze, güvenilir alışveriş</div>
+        </div>
+
+        <div class="tabs">
+            <button class="tab active" onclick="switchTab('admin')" type="button">
+                <i class="ti ti-shield" style="font-size:14px; vertical-align:-1px; margin-right:4px;"></i>
+                Admin girişi
+            </button>
+            <button class="tab" onclick="switchTab('musteri')" type="button">
+                <i class="ti ti-user" style="font-size:14px; vertical-align:-1px; margin-right:4px;"></i>
+                Müşteri girişi
+            </button>
+        </div>
+
+        <div class="card">
+
+            <!-- Admin Girişi -->
+            <div id="admin-panel" class="panel active">
+                <div class="badge">
+                    <i class="ti ti-lock" style="font-size:13px;"></i>
+                    Yönetici paneli
+                </div>
+                <form asp-controller="Employee" asp-action="Login" method="post">
+                    <div class="form-group">
+                        <label class="form-label">E-posta adresi</label>
+                        <input class="form-input" type="email" name="email" placeholder="admin@sepetimyolda.com" />
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Şifre</label>
+                        <input class="form-input" type="password" name="password" placeholder="••••••••" />
+                    </div>
+                    <button type="submit" class="btn-primary">Giriş yap</button>
+                </form>
+                @if (ViewBag.Error != null)
+                {
+                    <p class="error-msg">@ViewBag.Error</p>
+                }
+            </div>
+
+            <!-- Müşteri Girişi -->
+            <div id="musteri-panel" class="panel">
+                <div class="badge badge-orange">
+                    <i class="ti ti-user-circle" style="font-size:13px;"></i>
+                    Müşteri girişi
+                </div>
+                <form asp-controller="Customer" asp-action="Login" method="post">
+                    <div class="form-group">
+                        <label class="form-label" style="color:#F4A261;">E-posta adresi</label>
+                        <input class="form-input" type="email" name="email" placeholder="ornek@mail.com" style="border-color:#FAC775;" />
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" style="color:#F4A261;">Şifre</label>
+                        <input class="form-input" type="password" name="password" placeholder="••••••••" style="border-color:#FAC775;" />
+                    </div>
+                    <button type="submit" class="btn-primary btn-orange">Giriş yap</button>
+                </form>
+                <div class="divider">— veya —</div>
+                <div class="register-link">
+                    Hesabın yok mu? <a asp-controller="Customer" asp-action="Register">Kayıt ol</a>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        function switchTab(type) {
+            document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+            if (type === 'admin') {
+                document.querySelectorAll('.tab')[0].classList.add('active');
+                document.getElementById('admin-panel').classList.add('active');
+            } else {
+                document.querySelectorAll('.tab')[1].classList.add('active');
+                document.getElementById('musteri-panel').classList.add('active');
+            }
+        }
+    </script>
+</body>
+</html>

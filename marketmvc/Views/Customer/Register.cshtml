@@ -1,0 +1,193 @@
+﻿@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sepetim Yolda - Kayıt Ol</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@@tabler/icons-webfont@@latest/dist/tabler-icons.min.css" />
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: sans-serif;
+            background: #FFF8F0;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+        }
+
+        .logo-icon {
+            width: 48px;
+            height: 48px;
+            background: #E63946;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 10px;
+        }
+
+        .logo-text {
+            font-size: 20px;
+            font-weight: 500;
+            color: #C62D3A;
+        }
+
+        .logo-sub {
+            font-size: 13px;
+            color: #F4A261;
+            margin-top: 4px;
+        }
+
+        .card {
+            background: #fff;
+            border: 0.5px solid #F5C4B3;
+            border-radius: 12px;
+            padding: 1.75rem;
+            width: 100%;
+            max-width: 420px;
+        }
+
+        .card-title {
+            font-size: 16px;
+            font-weight: 500;
+            color: #C62D3A;
+            margin-bottom: 1.25rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+            .card-title i {
+                font-size: 18px;
+                color: #E63946;
+            }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .form-label {
+            font-size: 13px;
+            color: #E63946;
+            margin-bottom: 6px;
+            display: block;
+            font-weight: 500;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 10px 14px;
+            border: 0.5px solid #F5C4B3;
+            border-radius: 8px;
+            font-size: 14px;
+            color: #C62D3A;
+            background: #FFF8F0;
+            outline: none;
+        }
+
+            .form-input::placeholder {
+                color: #F4A261;
+                opacity: 0.7;
+            }
+
+            .form-input:focus {
+                border-color: #E63946;
+                box-shadow: 0 0 0 3px rgba(230,57,70,0.1);
+            }
+
+        .btn-primary {
+            width: 100%;
+            padding: 12px;
+            background: #F4A261;
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: 500;
+            cursor: pointer;
+            margin-top: 0.5rem;
+        }
+
+            .btn-primary:hover {
+                background: #d4834a;
+            }
+
+        .login-link {
+            text-align: center;
+            font-size: 13px;
+            color: #F4A261;
+            margin-top: 1rem;
+        }
+
+            .login-link a {
+                color: #E63946;
+                font-weight: 500;
+                text-decoration: none;
+            }
+
+        .error-msg {
+            color: #E63946;
+            font-size: 13px;
+            margin-top: 8px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <div style="width:100%; max-width:420px;">
+        <div style="text-align:center; margin-bottom:1.5rem;">
+            <div class="logo-icon">
+                <i class="ti ti-shopping-cart" style="font-size:24px; color:#fff;"></i>
+            </div>
+            <div class="logo-text">Sepetim Yolda</div>
+            <div class="logo-sub">Hızlı, taze, güvenilir alışveriş</div>
+        </div>
+
+        <div class="card">
+            <div class="card-title">
+                <i class="ti ti-user-plus"></i> Yeni hesap oluştur
+            </div>
+            <form asp-controller="Customer" asp-action="Register" method="post">
+                <div class="form-group">
+                    <label class="form-label">Ad soyad</label>
+                    <input class="form-input" type="text" name="CustomerName" placeholder="Adınızı girin" />
+                </div>
+                <div class="form-group">
+                    <label class="form-label">E-posta adresi</label>
+                    <input class="form-input" type="email" name="CustomerEmail" placeholder="ornek@mail.com" />
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Şifre</label>
+                    <input class="form-input" type="password" name="CustomerPassword" placeholder="••••••••" />
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Telefon</label>
+                    <input class="form-input" type="text" name="CustomerPhone" placeholder="05xx xxx xx xx" />
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Adres</label>
+                    <input class="form-input" type="text" name="CustomerAddress" placeholder="Teslimat adresinizi girin" />
+                </div>
+                <button type="submit" class="btn-primary">Kayıt ol</button>
+            </form>
+            @if (ViewBag.Error != null)
+            {
+                <p class="error-msg">@ViewBag.Error</p>
+            }
+            <div class="login-link">
+                Zaten hesabın var mı? <a asp-controller="Employee" asp-action="Login">Giriş yap</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
